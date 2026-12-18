@@ -1,0 +1,137 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "GitHub: Initialize and Commit",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d \"${workspaceFolder}\" && git init && git branch -M main && git add -A && git -c user.name=\"Copilot\" -c user.email=\"223556219+Copilot@users.noreply.github.com\" commit -m \"Initial commit\""
+			],
+			"problemMatcher": [],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			}
+		},
+		{
+			"label": "GitHub: Set Remote",
+			"dependsOn": "GitHub: Initialize and Commit",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d \"${workspaceFolder}\" && (git remote remove origin 2>NUL || ver >NUL) && git remote add origin https://github.com/alkesh20009-blip/AI-Ingredient-Scanner-Pro.git"
+			],
+			"problemMatcher": [],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			}
+		},
+		{
+			"label": "GitHub: Push",
+			"dependsOn": "GitHub: Set Remote",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"push",
+				"-u",
+				"origin",
+				"main"
+			],
+			"problemMatcher": [],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			}
+		},
+		{
+			"label": "GitHub: Push Project",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d \"C:\\Users\\YASH\\Desktop\\AI-Ingredient-Scanner-Pro\" && git init && git branch -M main && git add -A && git -c user.name=\"Copilot\" -c user.email=\"223556219+Copilot@users.noreply.github.com\" commit -m \"Initial commit\" && (git remote remove origin 2>NUL || ver >NUL) && git remote add origin https://github.com/alkesh20009-blip/AI-Ingredient-Scanner-Pro.git && git push -u origin main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "GitHub: Push Project 2",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d \"C:\\Users\\YASH\\Desktop\\AI-Ingredient-Scanner-Pro\" && git branch -M main && git add -A && git -c user.name=\"Copilot\" -c user.email=\"223556219+Copilot@users.noreply.github.com\" commit -m Initial-commit && (git remote remove origin 2>NUL || ver >NUL) && git remote add origin https://github.com/alkesh20009-blip/AI-Ingredient-Scanner-Pro.git && git push -u origin main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "GitHub: Push to Existing Repository",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d \"C:\\Users\\YASH\\Desktop\\AI-Ingredient-Scanner-Pro\" && (git remote remove origin 2>NUL || ver >NUL) && git remote add origin https://github.com/alkesh20009-blip/AI-Ingredient-Scanner-Pro.git && git push -u origin main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "GitHub: Device Login and Push",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d \"C:\\Users\\YASH\\Desktop\\AI-Ingredient-Scanner-Pro\" && (where gh >nul 2>&1 && gh auth login --hostname github.com --git-protocol https --device-flow && gh auth setup-git && git push -u origin main)"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "GitHub: Push Verified",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"push",
+				"-u",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "GitHub: Refresh Credentials and Push",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d \"C:\\Users\\YASH\\Desktop\\AI-Ingredient-Scanner-Pro\" && (echo protocol=https& echo host=github.com& echo.&)| git credential-manager erase && git push -u origin main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "GitHub: Refresh Credentials",
+			"type": "shell",
+			"command": "C:\\Users\\YASH\\Desktop\\AI-Ingredient-Scanner-Pro\\refresh-github.cmd",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "GitHub: Refresh Credentials 2",
+			"type": "shell",
+			"command": "C:\\Users\\YASH\\Desktop\\AI-Ingredient-Scanner-Pro\\refresh-github.cmd",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
